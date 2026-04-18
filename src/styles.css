@@ -1,1 +1,20 @@
-/* You can add global styles to this file, and also import other style files */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-950 text-gray-100 antialiased;
+  }
+
+  * {
+    @apply box-border;
+  }
+}
+
+@layer utilities {
+  /* Reusable glassmorphism card used across dashboard cards */
+  .glass-card {
+    @apply bg-gray-900/80 backdrop-blur-sm border border-gray-800 rounded-2xl;
+  }
+}

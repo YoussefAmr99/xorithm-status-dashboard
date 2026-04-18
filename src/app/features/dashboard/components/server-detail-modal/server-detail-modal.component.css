@@ -1,0 +1,3 @@
+/* No custom styles needed — all styling handled by Tailwind classes in the template.
+   The backdrop blur uses an inline style because Tailwind's backdrop-blur
+   requires the JIT compiler to be active and confirmed working. */

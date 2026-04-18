@@ -1,0 +1,46 @@
+<div
+  (click)="select.emit(server())"
+  class="glass-card p-5 cursor-pointer group
+         hover:border-gray-600 hover:bg-gray-800/50
+         transition-all duration-200">
+
+  <!-- Header: icon + name + compact dot -->
+  <div class="flex items-start justify-between mb-4">
+    <div class="flex items-center gap-2 min-w-0">
+      <span class="text-lg">{{ icon() }}</span>
+      <div class="min-w-0">
+        <h3 class="font-semibold text-white text-sm truncate group-hover:text-indigo-300 transition">
+          {{ server().name }}
+        </h3>
+        <p class="text-xs text-gray-500 font-mono">{{ server().ip }}:{{ server().port }}</p>
+      </div>
+    </div>
+    <app-status-badge [status]="server().status" [showLabel]="false" />
+  </div>
+
+  <!-- Status badge with label -->
+  <div class="mb-4">
+    <app-status-badge [status]="server().status" />
+  </div>
+
+  <!-- Metrics -->
+  <div class="grid grid-cols-2 gap-3">
+    <div class="bg-gray-800/60 rounded-lg p-2.5">
+      <p class="text-xs text-gray-500 mb-0.5">Response</p>
+      <p class="text-sm font-semibold" [class]="responseClass()">
+        {{ server().status === 'down' ? '—' : server().responseTime + 'ms' }}
+      </p>
+    </div>
+    <div class="bg-gray-800/60 rounded-lg p-2.5">
+      <p class="text-xs text-gray-500 mb-0.5">Uptime</p>
+      <p class="text-sm font-semibold" [class]="uptimeClass()">{{ server().uptime }}%</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="flex items-center justify-between mt-4 pt-3 border-t border-gray-800">
+    <p class="text-xs text-gray-600 truncate">{{ server().location }}</p>
+    <p class="text-xs text-gray-600 ml-2 flex-shrink-0">{{ server().type | uppercase }}</p>
+  </div>
+
+</div>

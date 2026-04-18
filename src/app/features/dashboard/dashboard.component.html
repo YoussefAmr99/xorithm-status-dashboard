@@ -1,0 +1,91 @@
+<div class="min-h-screen bg-gray-950">
+  <app-navbar />
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- Page heading -->
+    <div class="mb-8">
+      <h1 class="text-2xl font-bold text-white">Server Status Dashboard</h1>
+      <p class="text-gray-500 text-sm mt-1">Real-time overview of your infrastructure health</p>
+    </div>
+
+    <!-- Global health banner -->
+    @if (serverService.stats().down > 0) {
+      <div class="flex items-center gap-3 p-4 mb-6 bg-red-950/40 border border-red-900 rounded-xl">
+        <svg class="w-5 h-5 text-red-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+        </svg>
+        <p class="text-red-400 text-sm font-medium">
+          {{ serverService.stats().down }}
+          server{{ serverService.stats().down > 1 ? 's are' : ' is' }} currently down.
+          Investigate immediately.
+        </p>
+      </div>
+
+    } @else if (serverService.stats().degraded > 0) {
+      <div class="flex items-center gap-3 p-4 mb-6 bg-yellow-950/40 border border-yellow-900 rounded-xl">
+        <svg class="w-5 h-5 text-yellow-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+        </svg>
+        <p class="text-yellow-400 text-sm font-medium">
+          {{ serverService.stats().degraded }}
+          server{{ serverService.stats().degraded > 1 ? 's are' : ' is' }}
+          experiencing degraded performance.
+        </p>
+      </div>
+
+    } @else {
+      <div class="flex items-center gap-3 p-4 mb-6 bg-green-950/30 border border-green-900 rounded-xl">
+        <svg class="w-5 h-5 text-green-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+        </svg>
+        <p class="text-green-400 text-sm font-medium">All systems operational</p>
+      </div>
+    }
+
+    <!-- Stats overview -->
+    <div class="mb-8">
+      <app-stats-overview [stats]="serverService.stats()" />
+    </div>
+
+    <!-- Filters -->
+    <div class="mb-6">
+      <app-filters />
+    </div>
+
+    <!-- Results count -->
+    <p class="text-sm text-gray-500 mb-4">
+      Showing
+      <span class="text-white font-medium">{{ serverService.filteredServers().length }}</span>
+      of {{ serverService.stats().total }} servers
+    </p>
+
+    <!-- Server grid -->
+    @if (serverService.filteredServers().length > 0) {
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        @for (server of serverService.filteredServers(); track server.id) {
+          <app-server-card [server]="server" (select)="openModal($event)" />
+        }
+      </div>
+    } @else {
+      <div class="flex flex-col items-center justify-center py-20 text-center">
+        <svg class="w-12 h-12 text-gray-700 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+            d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <p class="text-gray-500 font-medium">No servers match your filters</p>
+        <p class="text-gray-600 text-sm mt-1">Try adjusting your search or filter selection</p>
+      </div>
+    }
+
+  </main>
+</div>
+
+<!-- Detail modal -->
+@if (selectedServer()) {
+  <app-server-detail-modal
+    [server]="selectedServer()!"
+    (close)="closeModal()" />
+}

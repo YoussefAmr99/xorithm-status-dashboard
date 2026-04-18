@@ -1,0 +1,59 @@
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+  <!-- Total -->
+  <div class="glass-card p-5">
+    <p class="text-xs text-gray-500 uppercase tracking-wider mb-1">
+      Total Servers
+    </p>
+    <p class="text-3xl font-bold text-white">{{ stats().total }}</p>
+    <p class="text-xs text-gray-500 mt-1">Being monitored</p>
+  </div>
+
+  <!-- Operational -->
+  <div class="glass-card p-5 border-green-900/50">
+    <p class="text-xs text-gray-500 uppercase tracking-wider mb-1">Up</p>
+    <p class="text-3xl font-bold text-green-400">{{ stats().up }}</p>
+    <p class="text-xs text-gray-500 mt-1">Running normally</p>
+  </div>
+
+  <!-- Issues -->
+  <div
+    class="glass-card p-5"
+    [class.border-red-900]="stats().down > 0"
+    [class.border-yellow-900]="stats().degraded > 0 && stats().down === 0"
+  >
+    <p class="text-xs text-gray-500 uppercase tracking-wider mb-1">Issues</p>
+    <p
+      class="text-3xl font-bold"
+      [class.text-red-400]="stats().down > 0"
+      [class.text-yellow-400]="stats().degraded > 0 && stats().down === 0"
+      [class.text-gray-400]="stats().down === 0 && stats().degraded === 0"
+    >
+      {{ stats().down + stats().degraded }}
+    </p>
+    <p class="text-xs text-gray-500 mt-1">
+      @if (stats().down > 0) {
+        {{ stats().down }} down
+      }
+      @if (stats().down > 0 && stats().degraded > 0) {
+        ·
+      }
+      @if (stats().degraded > 0) {
+        {{ stats().degraded }} degraded
+      }
+      @if (stats().down === 0 && stats().degraded === 0) {
+        All clear
+      }
+    </p>
+  </div>
+
+  <!-- Avg Uptime -->
+  <div class="glass-card p-5">
+    <p class="text-xs text-gray-500 uppercase tracking-wider mb-1">
+      Avg Uptime
+    </p>
+    <p class="text-3xl font-bold text-white">{{ stats().avgUptime }}%</p>
+    <p class="text-xs text-gray-500 mt-1">
+      ~{{ stats().avgResponse }}ms avg response
+    </p>
+  </div>
+</div>

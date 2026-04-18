@@ -1,0 +1,19 @@
+<div class="flex items-center gap-2">
+
+  <span class="relative flex h-2.5 w-2.5">
+    @if (status() === 'up') {
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-60"></span>
+      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+    } @else if (status() === 'down') {
+      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+    } @else {
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-yellow-400 opacity-60"></span>
+      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-yellow-500"></span>
+    }
+  </span>
+
+  @if (showLabel()) {
+    <span class="text-sm font-medium" [class]="labelColorClass()">{{ labelText() }}</span>
+  }
+
+</div>
